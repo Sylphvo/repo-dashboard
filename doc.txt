@@ -1,0 +1,23 @@
+Có, dựng lại được đầy đủ như hiện tại. Tài liệu nằm ở repo-dashboard\REBUILD.md (103 KB), chứa nguyên văn cả 39 file của dự án và các bước dựng lại bằng tiếng Việt.
+
+Tôi đã thử dựng lại từ chính tài liệu này trong một thư mục tạm. Cả 39 file tách ra đều giống hệt bản gốc, build qua và unit test qua.
+
+Trên máy cá nhân bạn làm như sau (chi tiết có trong tài liệu):
+
+Chép REBUILD.md sang máy cá nhân.
+Tạo file restore.mjs từ đoạn script in sẵn trong tài liệu.
+Chạy node restore.mjs REBUILD.md repo-dashboard để tách ra các file.
+Vào thư mục repo-dashboard, chạy yarn install, yarn sync, rồi yarn dev.
+Push lên GitHub bằng các lệnh có sẵn ở cuối tài liệu.
+Những thứ không nằm trong tài liệu sẽ được tạo lại tự động:
+
+106 repo đã clone và 
+repos.json
+: yarn sync tải lại từ GitHub.
+node_modules: yarn install cài lại.
+yarn.lock: yarn install tạo mới, nên phiên bản thư viện có thể nhỉnh hơn một chút nhưng vẫn là Angular 22.x.
+File 
+settings.json
+ ở thư mục cha cũng không nằm trong số 39 file. Nội dung của nó được in trong tài liệu để bạn tạo lại nếu cần.
+
+Nếu sau này sửa code, chạy node tools/make-rebuild-doc.mjs để tạo lại REBUILD.md theo code mới.
